@@ -1,0 +1,219 @@
+{
+  "info": {
+    "name": "Bilgehan Egitim Kurumlari REST Testleri",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Kurs ve seminer ekleme, hata kontrolleri ve listeleme."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Kurs ekleme",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/egitimler",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "egitimler"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"egitimAdi\": \"Java Kursu\",\n  \"egitimTipi\": \"Kurs\",\n  \"egitmenAdi\": \"Ayse Yilmaz\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "pm.test(\"Egitim bilgileri dogru\", function () { const b=pm.response.json(); pm.expect(b.id).to.be.a(\"number\"); pm.expect(b.egitimAdi).to.eql(\"Java Kursu\"); pm.expect(b.egitimTipi).to.eql(\"Kurs\"); pm.expect(b.egitmenAdi).to.eql(\"Ayse Yilmaz\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Seminer ekleme",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/egitimler",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "egitimler"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"egitimAdi\": \"Kariyer Semineri\",\n  \"egitimTipi\": \"Seminer\",\n  \"egitmenAdi\": \"Mehmet Kaya\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "pm.test(\"Egitim bilgileri dogru\", function () { const b=pm.response.json(); pm.expect(b.id).to.be.a(\"number\"); pm.expect(b.egitimAdi).to.eql(\"Kariyer Semineri\"); pm.expect(b.egitimTipi).to.eql(\"Seminer\"); pm.expect(b.egitmenAdi).to.eql(\"Mehmet Kaya\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gecersiz tip",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/egitimler",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "egitimler"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"egitimAdi\": \"Gecersiz Test\",\n  \"egitimTipi\": \"Atolye\",\n  \"egitmenAdi\": \"Ali\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Tip hata mesaji\", function () { pm.expect(pm.response.json().error).to.include(\"Kurs veya Seminer\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bos egitmen",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/egitimler",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "egitimler"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"egitimAdi\": \"Eksik Egitmen Test\",\n  \"egitimTipi\": \"Kurs\",\n  \"egitmenAdi\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Egitmen hata mesaji\", function () { pm.expect(pm.response.json().error).to.include(\"Egitmen adi\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Egitimleri listele",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/egitimler",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "egitimler"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Dizi ve alanlar\", function () { const b=pm.response.json(); pm.expect(b).to.be.an(\"array\"); b.forEach(e => { pm.expect(e).to.have.all.keys(\"id\",\"egitimAdi\",\"egitimTipi\",\"egitmenAdi\"); }); });",
+              "pm.test(\"Kurs ve seminer kayitlari var\", function () { const b=pm.response.json(); pm.expect(b.some(e=>e.egitimAdi===\"Java Kursu\" && e.egitimTipi===\"Kurs\" && e.egitmenAdi===\"Ayse Yilmaz\")).to.eql(true); pm.expect(b.some(e=>e.egitimAdi===\"Kariyer Semineri\" && e.egitimTipi===\"Seminer\" && e.egitmenAdi===\"Mehmet Kaya\")).to.eql(true); });",
+              "pm.test(\"Hatali kayitlar eklenmedi\", function () { const b=pm.response.json(); pm.expect(b.some(e=>[\"Gecersiz Test\",\"Eksik Egitmen Test\"].includes(e.egitimAdi))).to.eql(false); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

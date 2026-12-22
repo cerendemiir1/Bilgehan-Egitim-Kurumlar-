@@ -1,0 +1,1626 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "fa071ed3-50da-4057-89c5-83214b74718f",
+        "name": "Kurs ekleme",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "egitimler"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"egitimAdi\": \"Java Kursu\",\n  \"egitimTipi\": \"Kurs\",\n  \"egitmenAdi\": \"Ayse Yilmaz\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "1542e816-d5b0-4fa6-8732-28dee47cd44c",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                "pm.test(\"Egitim bilgileri dogru\", function () { const b=pm.response.json(); pm.expect(b.id).to.be.a(\"number\"); pm.expect(b.egitimAdi).to.eql(\"Java Kursu\"); pm.expect(b.egitimTipi).to.eql(\"Kurs\"); pm.expect(b.egitmenAdi).to.eql(\"Ayse Yilmaz\"); });"
+              ],
+              "_lastExecutionId": "e0cd1414-4556-48b4-b56b-68ddaa4f596f"
+            }
+          }
+        ]
+      },
+      {
+        "id": "6bc1645a-709e-430f-8ffb-709621db98f3",
+        "name": "Seminer ekleme",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "egitimler"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"egitimAdi\": \"Kariyer Semineri\",\n  \"egitimTipi\": \"Seminer\",\n  \"egitmenAdi\": \"Mehmet Kaya\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "9b99f9fc-947b-4f51-8777-13a43e5d8973",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                "pm.test(\"Egitim bilgileri dogru\", function () { const b=pm.response.json(); pm.expect(b.id).to.be.a(\"number\"); pm.expect(b.egitimAdi).to.eql(\"Kariyer Semineri\"); pm.expect(b.egitimTipi).to.eql(\"Seminer\"); pm.expect(b.egitmenAdi).to.eql(\"Mehmet Kaya\"); });"
+              ],
+              "_lastExecutionId": "7127a43c-9b91-48c4-b928-4aba5fca2afa"
+            }
+          }
+        ]
+      },
+      {
+        "id": "8eaafad0-e13c-422d-b544-e93641a4614c",
+        "name": "Gecersiz tip",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "egitimler"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"egitimAdi\": \"Gecersiz Test\",\n  \"egitimTipi\": \"Atolye\",\n  \"egitmenAdi\": \"Ali\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "d2d87080-4f17-4f83-802b-450b3b95f6f2",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+                "pm.test(\"Tip hata mesaji\", function () { pm.expect(pm.response.json().error).to.include(\"Kurs veya Seminer\"); });"
+              ],
+              "_lastExecutionId": "08a32c26-0f55-47f4-a083-9e19c1faddae"
+            }
+          }
+        ]
+      },
+      {
+        "id": "23d121eb-c1f6-47df-b6f1-9d3d345c9d7d",
+        "name": "Bos egitmen",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "egitimler"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"egitimAdi\": \"Eksik Egitmen Test\",\n  \"egitimTipi\": \"Kurs\",\n  \"egitmenAdi\": \"\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "5df2dd94-c655-4bde-9b48-caa828087636",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+                "pm.test(\"Egitmen hata mesaji\", function () { pm.expect(pm.response.json().error).to.include(\"Egitmen adi\"); });"
+              ],
+              "_lastExecutionId": "eaf67f09-056b-4c37-abd0-5e578a986da5"
+            }
+          }
+        ]
+      },
+      {
+        "id": "55d192bc-6554-467b-a241-1fb954870b50",
+        "name": "Egitimleri listele",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "egitimler"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "5aeced18-0528-4cbd-88de-2a56e210d61e",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                "pm.test(\"Dizi ve alanlar\", function () { const b=pm.response.json(); pm.expect(b).to.be.an(\"array\"); b.forEach(e => { pm.expect(e).to.have.all.keys(\"id\",\"egitimAdi\",\"egitimTipi\",\"egitmenAdi\"); }); });",
+                "pm.test(\"Kurs ve seminer kayitlari var\", function () { const b=pm.response.json(); pm.expect(b.some(e=>e.egitimAdi===\"Java Kursu\" && e.egitimTipi===\"Kurs\" && e.egitmenAdi===\"Ayse Yilmaz\")).to.eql(true); pm.expect(b.some(e=>e.egitimAdi===\"Kariyer Semineri\" && e.egitimTipi===\"Seminer\" && e.egitmenAdi===\"Mehmet Kaya\")).to.eql(true); });",
+                "pm.test(\"Hatali kayitlar eklenmedi\", function () { const b=pm.response.json(); pm.expect(b.some(e=>[\"Gecersiz Test\",\"Eksik Egitmen Test\"].includes(e.egitimAdi))).to.eql(false); });"
+              ],
+              "_lastExecutionId": "150e4e94-5157-4464-ab32-89f1f2ff6ae8"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "string",
+        "value": "http://localhost:8080",
+        "key": "baseUrl"
+      }
+    ],
+    "info": {
+      "_postman_id": "9a7b97e2-30a3-456e-b410-5a69a176a6a0",
+      "name": "Bilgehan Egitim Kurumlari REST Testleri",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Kurs ve seminer ekleme, hata kontrolleri ve listeleme.",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "id": "560f191d-ca1e-492b-8b5e-aa447841c868",
+    "values": []
+  },
+  "globals": {
+    "id": "0ed29d61-81e4-4851-bc39-be47ad0736a5",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 12,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 27.2,
+      "responseMin": 6,
+      "responseMax": 91,
+      "responseSd": 32.14591731464511,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1797946186497,
+      "completed": 1797946186742
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 5,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "75c8a840-f1f2-447a-9666-52d16bba6fcc",
+          "httpRequestId": "7ee137cb-cae2-4494-abcf-aaff9217bd8b"
+        },
+        "item": {
+          "id": "fa071ed3-50da-4057-89c5-83214b74718f",
+          "name": "Kurs ekleme",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "egitimler"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"egitimAdi\": \"Java Kursu\",\n  \"egitimTipi\": \"Kurs\",\n  \"egitmenAdi\": \"Ayse Yilmaz\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "1542e816-d5b0-4fa6-8732-28dee47cd44c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Egitim bilgileri dogru\", function () { const b=pm.response.json(); pm.expect(b.id).to.be.a(\"number\"); pm.expect(b.egitimAdi).to.eql(\"Java Kursu\"); pm.expect(b.egitimTipi).to.eql(\"Kurs\"); pm.expect(b.egitmenAdi).to.eql(\"Ayse Yilmaz\"); });"
+                ],
+                "_lastExecutionId": "e0cd1414-4556-48b4-b56b-68ddaa4f596f"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "egitimler"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "23a5da8f-66bf-4892-b7ff-18f3b5f2e8b6",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "86",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"egitimAdi\": \"Java Kursu\",\n  \"egitimTipi\": \"Kurs\",\n  \"egitmenAdi\": \"Ayse Yilmaz\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "f939787d-0564-4cfe-8e57-0c002827059c",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 22 Dec 2026 13:29:46 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              101,
+              103,
+              105,
+              116,
+              105,
+              109,
+              65,
+              100,
+              105,
+              34,
+              58,
+              34,
+              74,
+              97,
+              118,
+              97,
+              32,
+              75,
+              117,
+              114,
+              115,
+              117,
+              34,
+              44,
+              34,
+              101,
+              103,
+              105,
+              116,
+              105,
+              109,
+              84,
+              105,
+              112,
+              105,
+              34,
+              58,
+              34,
+              75,
+              117,
+              114,
+              115,
+              34,
+              44,
+              34,
+              101,
+              103,
+              105,
+              116,
+              109,
+              101,
+              110,
+              65,
+              100,
+              105,
+              34,
+              58,
+              34,
+              65,
+              121,
+              115,
+              101,
+              32,
+              89,
+              105,
+              108,
+              109,
+              97,
+              122,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 91,
+          "responseSize": 80
+        },
+        "id": "fa071ed3-50da-4057-89c5-83214b74718f",
+        "assertions": [
+          {
+            "assertion": "HTTP 201",
+            "skipped": false
+          },
+          {
+            "assertion": "Egitim bilgileri dogru",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "0c2d44d0-0dd5-4510-9ef9-5532a46be1c3",
+          "length": 5,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "14b76334-ac78-4379-b05f-fbf36c48d4a4"
+        },
+        "item": {
+          "id": "6bc1645a-709e-430f-8ffb-709621db98f3",
+          "name": "Seminer ekleme",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "egitimler"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"egitimAdi\": \"Kariyer Semineri\",\n  \"egitimTipi\": \"Seminer\",\n  \"egitmenAdi\": \"Mehmet Kaya\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9b99f9fc-947b-4f51-8777-13a43e5d8973",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Egitim bilgileri dogru\", function () { const b=pm.response.json(); pm.expect(b.id).to.be.a(\"number\"); pm.expect(b.egitimAdi).to.eql(\"Kariyer Semineri\"); pm.expect(b.egitimTipi).to.eql(\"Seminer\"); pm.expect(b.egitmenAdi).to.eql(\"Mehmet Kaya\"); });"
+                ],
+                "_lastExecutionId": "7127a43c-9b91-48c4-b928-4aba5fca2afa"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "egitimler"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "234e8690-01bb-4ada-ae1d-7a5b134132cf",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "95",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"egitimAdi\": \"Kariyer Semineri\",\n  \"egitimTipi\": \"Seminer\",\n  \"egitmenAdi\": \"Mehmet Kaya\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "7a7d5e80-7e66-4c74-855c-7eeee14ffb55",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 22 Dec 2026 13:29:46 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              101,
+              103,
+              105,
+              116,
+              105,
+              109,
+              65,
+              100,
+              105,
+              34,
+              58,
+              34,
+              75,
+              97,
+              114,
+              105,
+              121,
+              101,
+              114,
+              32,
+              83,
+              101,
+              109,
+              105,
+              110,
+              101,
+              114,
+              105,
+              34,
+              44,
+              34,
+              101,
+              103,
+              105,
+              116,
+              105,
+              109,
+              84,
+              105,
+              112,
+              105,
+              34,
+              58,
+              34,
+              83,
+              101,
+              109,
+              105,
+              110,
+              101,
+              114,
+              34,
+              44,
+              34,
+              101,
+              103,
+              105,
+              116,
+              109,
+              101,
+              110,
+              65,
+              100,
+              105,
+              34,
+              58,
+              34,
+              77,
+              101,
+              104,
+              109,
+              101,
+              116,
+              32,
+              75,
+              97,
+              121,
+              97,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 89
+        },
+        "id": "6bc1645a-709e-430f-8ffb-709621db98f3",
+        "assertions": [
+          {
+            "assertion": "HTTP 201",
+            "skipped": false
+          },
+          {
+            "assertion": "Egitim bilgileri dogru",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "20740213-8b74-4b5f-9353-ec78015f7a47",
+          "length": 5,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "c613eac7-3d57-4f81-afff-f25c25ac7713"
+        },
+        "item": {
+          "id": "8eaafad0-e13c-422d-b544-e93641a4614c",
+          "name": "Gecersiz tip",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "egitimler"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"egitimAdi\": \"Gecersiz Test\",\n  \"egitimTipi\": \"Atolye\",\n  \"egitmenAdi\": \"Ali\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d2d87080-4f17-4f83-802b-450b3b95f6f2",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Tip hata mesaji\", function () { pm.expect(pm.response.json().error).to.include(\"Kurs veya Seminer\"); });"
+                ],
+                "_lastExecutionId": "08a32c26-0f55-47f4-a083-9e19c1faddae"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "egitimler"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "01ae0cd2-d7e0-456b-8f2f-4c6b19107cae",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "83",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"egitimAdi\": \"Gecersiz Test\",\n  \"egitimTipi\": \"Atolye\",\n  \"egitmenAdi\": \"Ali\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "2e07ef6d-60e7-4e37-b158-da76c1c34c71",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 22 Dec 2026 13:29:46 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              58,
+              32,
+              69,
+              103,
+              105,
+              116,
+              105,
+              109,
+              32,
+              116,
+              105,
+              112,
+              105,
+              32,
+              115,
+              97,
+              100,
+              101,
+              99,
+              101,
+              32,
+              75,
+              117,
+              114,
+              115,
+              32,
+              118,
+              101,
+              121,
+              97,
+              32,
+              83,
+              101,
+              109,
+              105,
+              110,
+              101,
+              114,
+              32,
+              111,
+              108,
+              97,
+              98,
+              105,
+              108,
+              105,
+              114,
+              46,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 18,
+          "responseSize": 65
+        },
+        "id": "8eaafad0-e13c-422d-b544-e93641a4614c",
+        "assertions": [
+          {
+            "assertion": "HTTP 400",
+            "skipped": false
+          },
+          {
+            "assertion": "Tip hata mesaji",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "90ff062c-6c8c-467f-9787-4d2f7b10cd52",
+          "length": 5,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "b6a6eccb-0267-4440-9518-2661a3e604bb"
+        },
+        "item": {
+          "id": "23d121eb-c1f6-47df-b6f1-9d3d345c9d7d",
+          "name": "Bos egitmen",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "egitimler"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"egitimAdi\": \"Eksik Egitmen Test\",\n  \"egitimTipi\": \"Kurs\",\n  \"egitmenAdi\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "5df2dd94-c655-4bde-9b48-caa828087636",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Egitmen hata mesaji\", function () { pm.expect(pm.response.json().error).to.include(\"Egitmen adi\"); });"
+                ],
+                "_lastExecutionId": "eaf67f09-056b-4c37-abd0-5e578a986da5"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "egitimler"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "336affe9-0475-4828-9be3-7c0f08bb04f2",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "83",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"egitimAdi\": \"Eksik Egitmen Test\",\n  \"egitimTipi\": \"Kurs\",\n  \"egitmenAdi\": \"\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "05e3534c-9cb8-4672-be26-1c511d61af4d",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 22 Dec 2026 13:29:46 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              58,
+              32,
+              69,
+              103,
+              105,
+              116,
+              109,
+              101,
+              110,
+              32,
+              97,
+              100,
+              105,
+              32,
+              122,
+              111,
+              114,
+              117,
+              110,
+              108,
+              117,
+              100,
+              117,
+              114,
+              46,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 9,
+          "responseSize": 42
+        },
+        "id": "23d121eb-c1f6-47df-b6f1-9d3d345c9d7d",
+        "assertions": [
+          {
+            "assertion": "HTTP 400",
+            "skipped": false
+          },
+          {
+            "assertion": "Egitmen hata mesaji",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "30d1e062-729b-4faa-be0b-460992f78599",
+          "length": 5,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "18635d31-883a-4c7e-8744-5faa938dbb77"
+        },
+        "item": {
+          "id": "55d192bc-6554-467b-a241-1fb954870b50",
+          "name": "Egitimleri listele",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "egitimler"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "5aeced18-0528-4cbd-88de-2a56e210d61e",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Dizi ve alanlar\", function () { const b=pm.response.json(); pm.expect(b).to.be.an(\"array\"); b.forEach(e => { pm.expect(e).to.have.all.keys(\"id\",\"egitimAdi\",\"egitimTipi\",\"egitmenAdi\"); }); });",
+                  "pm.test(\"Kurs ve seminer kayitlari var\", function () { const b=pm.response.json(); pm.expect(b.some(e=>e.egitimAdi===\"Java Kursu\" && e.egitimTipi===\"Kurs\" && e.egitmenAdi===\"Ayse Yilmaz\")).to.eql(true); pm.expect(b.some(e=>e.egitimAdi===\"Kariyer Semineri\" && e.egitimTipi===\"Seminer\" && e.egitmenAdi===\"Mehmet Kaya\")).to.eql(true); });",
+                  "pm.test(\"Hatali kayitlar eklenmedi\", function () { const b=pm.response.json(); pm.expect(b.some(e=>[\"Gecersiz Test\",\"Eksik Egitmen Test\"].includes(e.egitimAdi))).to.eql(false); });"
+                ],
+                "_lastExecutionId": "150e4e94-5157-4464-ab32-89f1f2ff6ae8"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "egitimler"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "aee4b135-ef0b-49fd-914a-3a38542fbade",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "5da923b9-4e4b-4e1e-97e7-c790490669fc",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 22 Dec 2026 13:29:46 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              101,
+              103,
+              105,
+              116,
+              105,
+              109,
+              65,
+              100,
+              105,
+              34,
+              58,
+              34,
+              74,
+              97,
+              118,
+              97,
+              32,
+              75,
+              117,
+              114,
+              115,
+              117,
+              34,
+              44,
+              34,
+              101,
+              103,
+              105,
+              116,
+              105,
+              109,
+              84,
+              105,
+              112,
+              105,
+              34,
+              58,
+              34,
+              75,
+              117,
+              114,
+              115,
+              34,
+              44,
+              34,
+              101,
+              103,
+              105,
+              116,
+              109,
+              101,
+              110,
+              65,
+              100,
+              105,
+              34,
+              58,
+              34,
+              65,
+              121,
+              115,
+              101,
+              32,
+              89,
+              105,
+              108,
+              109,
+              97,
+              122,
+              34,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              101,
+              103,
+              105,
+              116,
+              105,
+              109,
+              65,
+              100,
+              105,
+              34,
+              58,
+              34,
+              75,
+              97,
+              114,
+              105,
+              121,
+              101,
+              114,
+              32,
+              83,
+              101,
+              109,
+              105,
+              110,
+              101,
+              114,
+              105,
+              34,
+              44,
+              34,
+              101,
+              103,
+              105,
+              116,
+              105,
+              109,
+              84,
+              105,
+              112,
+              105,
+              34,
+              58,
+              34,
+              83,
+              101,
+              109,
+              105,
+              110,
+              101,
+              114,
+              34,
+              44,
+              34,
+              101,
+              103,
+              105,
+              116,
+              109,
+              101,
+              110,
+              65,
+              100,
+              105,
+              34,
+              58,
+              34,
+              77,
+              101,
+              104,
+              109,
+              101,
+              116,
+              32,
+              75,
+              97,
+              121,
+              97,
+              34,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 12,
+          "responseSize": 172
+        },
+        "id": "55d192bc-6554-467b-a241-1fb954870b50",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Dizi ve alanlar",
+            "skipped": false
+          },
+          {
+            "assertion": "Kurs ve seminer kayitlari var",
+            "skipped": false
+          },
+          {
+            "assertion": "Hatali kayitlar eklenmedi",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 448
+    },
+    "failures": [],
+    "error": null
+  }
+}

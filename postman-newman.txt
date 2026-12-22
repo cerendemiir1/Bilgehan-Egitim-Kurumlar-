@@ -1,0 +1,52 @@
+(node:61) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Bilgehan Egitim Kurumlari REST Testleri
+
+→ Kurs ekleme
+  POST http://localhost:8080/api/egitimler [201 Created, 249B, 91ms]
+  ✓  HTTP 201
+  ✓  Egitim bilgileri dogru
+
+→ Seminer ekleme
+  POST http://localhost:8080/api/egitimler [201 Created, 258B, 6ms]
+  ✓  HTTP 201
+  ✓  Egitim bilgileri dogru
+
+→ Gecersiz tip
+  POST http://localhost:8080/api/egitimler [400 Bad Request, 209B, 18ms]
+  ✓  HTTP 400
+  ✓  Tip hata mesaji
+
+→ Bos egitmen
+  POST http://localhost:8080/api/egitimler [400 Bad Request, 186B, 9ms]
+  ✓  HTTP 400
+  ✓  Egitmen hata mesaji
+
+→ Egitimleri listele
+  GET http://localhost:8080/api/egitimler [200 OK, 336B, 12ms]
+  ✓  HTTP 200
+  ✓  Dizi ve alanlar
+  ✓  Kurs ve seminer kayitlari var
+  ✓  Hatali kayitlar eklenmedi
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                5 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                5 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               12 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 245ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 448B (approx)                            │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 27ms [min: 6ms, max: 91ms, s.d.: 32ms] │
+└───────────────────────────────────────────────────────────────┘

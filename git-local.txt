@@ -1,0 +1,37 @@
+$ git init -b main
+Initialized empty Git repository in /workspace/scratch/51a044179023/Bilgehan-Egitim-Kurumlari/.git/
+$ git add .
+$ git status --short
+A  .github/workflows/maven.yml
+A  .gitignore
+A  README.md
+A  pom.xml
+A  src/main/java/com/bilgehan/egitim/BilgehanApplication.java
+A  src/main/java/com/bilgehan/egitim/controller/EgitimController.java
+A  src/main/java/com/bilgehan/egitim/controller/HataYakalayici.java
+A  src/main/java/com/bilgehan/egitim/model/Egitim.java
+A  src/main/java/com/bilgehan/egitim/model/EgitimIstegi.java
+A  src/main/java/com/bilgehan/egitim/service/EgitimService.java
+A  src/main/resources/application.properties
+A  src/test/java/com/bilgehan/egitim/EgitimControllerTest.java
+A  tests/jmeter/Bilgehan.jmx
+A  tests/postman/Bilgehan.postman_collection.json
+$ git commit -m "Bilgehan REST servisleri ve test planlari"
+[main (root-commit) bcfe5ce] Bilgehan REST servisleri ve test planlari
+ 14 files changed, 679 insertions(+)
+ create mode 100644 .github/workflows/maven.yml
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 pom.xml
+ create mode 100644 src/main/java/com/bilgehan/egitim/BilgehanApplication.java
+ create mode 100644 src/main/java/com/bilgehan/egitim/controller/EgitimController.java
+ create mode 100644 src/main/java/com/bilgehan/egitim/controller/HataYakalayici.java
+ create mode 100644 src/main/java/com/bilgehan/egitim/model/Egitim.java
+ create mode 100644 src/main/java/com/bilgehan/egitim/model/EgitimIstegi.java
+ create mode 100644 src/main/java/com/bilgehan/egitim/service/EgitimService.java
+ create mode 100644 src/main/resources/application.properties
+ create mode 100644 src/test/java/com/bilgehan/egitim/EgitimControllerTest.java
+ create mode 100644 tests/jmeter/Bilgehan.jmx
+ create mode 100644 tests/postman/Bilgehan.postman_collection.json
+$ git log -1 --oneline
+bcfe5ce Bilgehan REST servisleri ve test planlari
